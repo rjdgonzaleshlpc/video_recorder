@@ -1,0 +1,17 @@
+# Narration for raw/<same name>.mp4 (built from the Epic-screen crop in _build/test/test.mp4: the raw file has both monitors).
+# @title<TAB>title;  @chapter<TAB>start_seconds<TAB>name;  start_seconds<TAB>narration line.
+@title	Chart Review and Immunizations
+@chapter	0	Chart Review Tabs
+@chapter	9.8	Opening a Note
+@chapter	17.6	Demographics & Patient Station
+@chapter	23.8	Immunizations
+0.0	This video shows how to move around a chart in Chart Review.
+4.1	Click Episodes, then Notes, to switch between record types.
+9.8	Double-click a note to open it in Report Viewer.
+14.0	Click Problem List to show the patient's problems.
+17.6	Demographics shows the patient's details, and Patient Station shows their encounters.
+23.8	Click Immunizations to see the patient's immunization history.
+29.2	Click Hep A to see each dose.
+32.9	Click the date to open the immunization.
+35.9	Then fill in fields like Lot, Manufacturer and Route.
+40.1	Values not on the list show No matches found.

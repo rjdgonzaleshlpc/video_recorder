@@ -1,0 +1,75 @@
+# Narration for raw/<same name>.mp4. Columns are separated by TABs. Lines starting with # are ignored.
+# @title<TAB>title on the intro slide;  @chapter<TAB>start_seconds<TAB>chapter name (max 10);
+# start_seconds<TAB>narration line. Times are seconds in the raw recording.
+@title	Workflow of a Follow-up Visit
+@chapter	0	Opening the Chart
+@chapter	30	Reviewing Vitals
+@chapter	66	Confirming Medications
+@chapter	88.9	Addressing Each Problem
+@chapter	229.6	Keeping Overviews Up to Date
+@chapter	389.4	Cleaning Up the Problem List
+@chapter	499.2	Exam, Instructions & Labs
+@chapter	679.0	Level of Service & Coding
+@chapter	868.7	Checkout & Sending the Chart
+@chapter	978.5	Signing Your Note
+0.0	In this video, we'll go over the usual flow when seeing a follow-up patient, either through telemedicine or in the office.
+13.1	The first thing to do when you open the chart is click Expand All, to see if there is any Health Maintenance that needs to be addressed today, any outside records, or whether the patient qualifies for CCM enrollment. Those three will be covered in separate videos.
+30.0	Next, you can see the vitals on this side, in your Storyboard.
+39.9	If you hover over the vitals section, you'll see the current vitals and the previous two sets of vital signs.
+49.9	You can also see the vitals in the This Visit section, right here.
+58.8	Once you've gone through the vitals, Health Maintenance, outside records, and CCM enrollment,
+66.0	the next step is to confirm the medications with the patient. Once you've reviewed them, click Mark as Reviewed, then Mark All Taking if they're taking all their medicines, and uncheck any medication they're not taking.
+88.9	Next, go over each specific problem that needs to be addressed during the visit.
+96.9	Most of the time, your chart has been pre-charted by your MA. For example, for hypertension, you'll see they've selected the default items in the SmartText.
+119.8	Make sure you confirm the data is accurate, because at the end of the day, this is your note, and you are responsible for everything in it.
+139.8	When you're done, click Accept to close that problem, or click Next to move on to the next one.
+157.8	One tip Dr. Liu shares with providers:
+162.8	if you have specific instructions for a problem, you can copy them. For example, rather than "no change," you wrote "increase lisinopril to 20 milligrams once a day."
+185.9	Highlight the text, right-click, and copy it to the Pasteboard. Do that for every problem. For example, for diabetes,
+208.2	you wrote "start Farxiga 5 milligrams once a day."
+222.1	Copy that one to the Pasteboard as well, then go to your next problem.
+229.6	Another thing to remember when charting: make sure the Overview is up to date.
+239.6	For example, if you changed a medication at the last visit, or you're adding or changing a medicine today, click Refresh at the top of the Overview first.
+259.6	Once you've added the medicine and refreshed, the new medication will show up in the Overview.
+283.6	Overviews are meant to be a snapshot of that problem. For blood pressure, you'd want to know when it was diagnosed, any comorbidities, and which blood pressure medications have been tried in the past.
+309.5	For cholesterol, you'll see comorbidities, current medications, and any medications that failed.
+319.5	For low back pain, you'll see triggers, location, symptoms, and what makes it worse — basically the history.
+329.5	The most important thing about an Overview is that it's complete, covering both the current workup and past workup.
+343.6	Most common problems have their own specific Overview. If one doesn't, you can always use the generic Overview, which covers onset, symptoms, workup, failed treatments, and specialists — the most important things to know about that problem.
+369.4	Update the Overview when the patient follows up, especially if there's a new workup, a treatment change, or they've seen a specialist.
+389.4	After you finish your primary problems, look at your unprioritized problems.
+399.4	These are usually acute problems, like an upper respiratory infection or a cough. Clear them up so your problem list stays short.
+409.4	If you have additional information about an uncertain diagnosis, update it to be as specific as possible.
+427.2	For example, a patient comes in with abnormal liver function. After the workup, you find it's actually fatty liver. Rather than keeping it as abnormal liver function, change it to fatty liver, then prioritize it as high, medium, or low.
+452.6	Say you saw the patient for a cough last week, and he's back for his routine follow-up. Check whether the cough is better.
+464.7	If he's doing better with no more cough, resolve it and clear the problem from the list.
+478.3	You should end up with no unprioritized problems; everything should be low, medium, or high.
+488.4	Once you're done with your problems, click Mark as Reviewed to show you've reviewed the problem list. Then open your note.
+499.2	Make sure your physical exam is accurate. There's a macro for a routine normal physical exam for office visits, and one for video visits. These will be shared with you.
+519.2	Next, write your instructions. Remember, you can use the Pasteboard: right-click and open the Pasteboard, or press Control E.
+539.2	Or you can type your instructions manually. Make sure they say when to repeat lab work.
+555.2	We have SmartPhrases for this, for three-month and six-month follow-ups. Also give after-visit instructions: where to go for labs, what to expect for referrals or imaging, and who to call.
+579.1	You can order labs at any point during the visit. The most important thing is to edit when the labs need to be done — for example, in three, four, or six months.
+599.1	Then associate each lab with its problem.
+606.5	Make sure you change the diagnosis order so your primary diagnosis is the main problem assessed during the visit. Don't leave a screening code or a vaccination code as the primary diagnosis.
+634.9	Once you're done, send it out. Set the follow-up — for example, three months for diabetes or hypertension — and whether it's in the office or by video. Then you can close the chart.
+659.0	I'm clicking Pend here because this is a test patient, so I can't send the labs.
+669.0	When the dot turns red, the patient is ready for discharge, and the front desk can start the discharge process.
+679.0	When you have time to finish your note, before signing, make sure the medication list is up to date, the problem list is clean, and labs are sent. Then set your level of service, based on medical decision making or time.
+708.9	If you used a PHQ or GAD form, code for it. If you used a risk assessment score, code for that too. Screenings can also be coded.
+732.4	Most follow-up office visits, video visits, or telephone visits will be a 99214. Rarely will you code a 99213, unless it's a very simple problem.
+748.8	You can code a level four based on time or on medical decision making. Click the info button if you're not familiar.
+758.8	Level four means you addressed two chronic problems and prescribed medication. Even with only one problem, if the patient had side effects and you changed the medicine, that's also a level four.
+778.8	For a severe exacerbation or progression, where the risk is high enough to send the patient to the ER or hospital, you can code a 99215, even if it took less than 40 minutes.
+798.8	Based on time:
+818.7	20 to 29 minutes is a 99213, 30 to 39 minutes is a 99214, and 40 minutes or more is a 99215.
+838.7	But even under 30 minutes, if you addressed two or more chronic problems and prescribed medication, or reviewed or ordered three or more unique tests, that qualifies for a 99214. You don't have to reach 30 minutes.
+868.7	Next, in Wrap-Up, get familiar with the Checkout Note. This is where you give instructions to the front desk before the patient checks out — for example, if they'll pick up a sample.
+888.6	Remember, the Checkout Note is not saved in the chart. If an instruction needs to be in the chart, type it in the Patient Instructions.
+904.7	If you can't find the Checkout Note, uncheck this option so it shows.
+908.6	Send Chart Upon Closing Workspace lets you send the chart to your MA, other providers, or staff outside our clinic.
+927.6	For example, Sandra is the case manager for Hill. If the patient's insurance is in the Hill network and you have questions, need resources, or have problems with referrals or getting into specialists, send your chart to Sandra.
+958.5	This is the staff of Dr. Cecile Taylor, the ophthalmologist we refer to, and these are the gastroenterology staff.
+968.5	Most of the time, though, you'll send it to your MA or our staff — the referral team, the comms team, or the front desk.
+978.5	When you finish the note, there's a star button here. It means you should be the author of the note. Click it before you sign.
+1002.5	You can still edit your notes after signing. But if the note is under the MA's name, it will always show under their name, not yours. So make sure you click that button.

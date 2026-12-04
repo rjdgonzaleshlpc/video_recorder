@@ -1,0 +1,15 @@
+# videos and recordings (kept out of git)
+raw/
+edited/
+# temporary build files and the packaged recorder app (rebuild with PyInstaller, see the skill)
+_build/
+recorder-app/
+# Microsoft's Segoe UI fonts: copied from C:\Windows\Fonts at render time, not redistributed
+code/hyperframes/*/assets/fonts/
+# local settings and caches
+code/recorder/settings.json
+.claude/settings.local.json
+__pycache__/
+.pytest_cache/
+.superpowers/
+.hyperframes/

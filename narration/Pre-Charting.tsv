@@ -1,0 +1,25 @@
+# Narration for raw/<same name>.mp4. Columns are separated by TABs. Lines starting with # are ignored.
+# @magnify<TAB>start<TAB>end<TAB>x,y,w,h[<TAB>scale]: enlarge one small part of the screen in place (recording pixels).
+# @title<TAB>title on the intro slide;  @chapter<TAB>start_seconds<TAB>chapter name (max 10);
+# start_seconds<TAB>narration line. Times are seconds in the raw recording.
+@title	Pre-Charting Before a Visit
+@chapter	0	Opening Pre-Charting
+@chapter	12.5	Assessment & Plan Notes
+@chapter	30	Patient Instructions
+@chapter	35.5	Orders & Diagnoses
+@chapter	67	Starting the Visit
+@magnify	16.8	20.6	950,733,210,26
+@magnify	38.8	41.4	1485,908,195,32
+@magnify	52.9	56.4	1745,993,171,30
+0.0	Pre-charting lets you prepare for a visit before the patient arrives. On your schedule, double-click the patient's name.
+9.0	This opens the Pre-Charting activity.
+12.5	In the Problem List, find a problem you'll follow up on, and click Current Assessment and Plan Note under it.
+21.0	Type your assessment and plan for that problem, then click Accept. Do this for each problem you'll address at the visit.
+30.0	You can also write the Patient Instructions now, before the visit starts.
+35.5	Next, click Add Order, select your orders, and click Accept.
+40.5	Click Dx Association to link a diagnosis.
+44.3	Pick the diagnosis from Problems, check both orders, and click Accept.
+49.8	Review any medication warning, then click Dismiss and Continue.
+55.2	Then click Pend Orders. They now show as unsigned orders.
+59.8	That way, when the patient comes in, you can focus on talking with them instead of placing orders.
+67.0	When the patient is here and you're ready, click Start the Visit.

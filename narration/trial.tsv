@@ -1,0 +1,13 @@
+# Narration for raw/trial.mp4. Columns are separated by TABs. Lines starting with # are ignored.
+# @title / @chapter / @magnify (start, end, x,y,w,h in recording pixels) / start_seconds<TAB>narration.
+@title	Using Encounter Quick Filters
+@chapter	0	The Encounters List
+@chapter	5.6	The Me Filter
+@chapter	10.8	More Quick Filters
+@magnify	5.4	8.0	398,248,52,26
+@magnify	10.8	13.0	446,247,120,26
+0.0	In Chart Review, the Encounters tab lists the patient's visits. Quick filters above the list narrow it down.
+5.6	Check Me to show only encounters where you were the provider.
+8.0	If none match, Epic skips the filter. Click OK.
+10.8	Check Family Medicine to show only those encounters.
+13.0	Hover over any filter to see exactly what it includes.
