@@ -8,7 +8,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent
 SRC = (HERE / sys.argv[1]).resolve()
 MODELS = Path.home() / ".video-cleanup" / "models"
-OUT = HERE / "_build" / SRC.stem / "transcript.srt"
+DATA = HERE / "live" if (HERE / "live") in SRC.parents else HERE    # live recordings keep everything under live/
+OUT = DATA / "_build" / SRC.stem / "transcript.srt"
 assert (MODELS / "ggml-small.en.bin").exists(), f"missing Whisper model in {MODELS}"
 
 # run inside the models folder: the whisper filter option parser can't take "C:\" paths (the colon)

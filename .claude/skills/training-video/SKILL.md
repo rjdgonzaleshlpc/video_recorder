@@ -222,5 +222,8 @@ When the user corrects a term, add it to `references/epic-glossary.md` (correct 
 - **Test recordings:** Claude Code edits them with this skill.
 - **Live recordings with real patient data:** never edit them here. Only the HIPAA pipeline handles them, using Azure OpenAI and Azure Speech under BAAs.
 - **If a recording is marked live,** or the user says it has real patient data, stop. Don't open its frames, transcript or close-ups. Say that it belongs to the live track.
+- **Live recordings live in `live/`** (git-ignored). The user edits them with **Codex on their Azure OpenAI deployment (BAA)**, following `AGENTS.md`. The user decided this on 2026-12-04: Codex is used only for that editing, and all tool building and maintenance stays in Claude Code.
+- **Never read anything under `live/`.** `.claude/settings.json` blocks reading and writing there; don't work around it with shell commands. When fixing tools, test with test recordings only.
+- **Any change to the workflow** (paths, steps, rules) must also be reflected in `AGENTS.md`, so Codex stays in step.
 
 These are recordings of **test patients** only. The narration text goes to Microsoft's voice service (edge-tts), which has no BAA. If a frame or the transcript shows what looks like a real patient's name or details, stop and ask before building.

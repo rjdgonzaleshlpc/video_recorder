@@ -84,7 +84,8 @@ def motion_zooms(src: Path, script: Path, W: int, H: int) -> tuple[list[dict], i
 
 if __name__ == "__main__":
     SRC = (HERE / (sys.argv[1] if len(sys.argv) > 1 else "raw/Workflow of Follow up Visit v2.mp4")).resolve()
-    OUT = HERE / "_build" / SRC.stem / "zooms.json"
+    DATA = HERE / "live" if (HERE / "live") in SRC.parents else HERE    # live recordings keep everything under live/
+    OUT = DATA / "_build" / SRC.stem / "zooms.json"
     CLICKS = SRC.with_name(SRC.stem + ".clicks.json")
     W, H = map(int, subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(SRC)]).decode().strip().split(","))
     if CLICKS.exists():
@@ -93,7 +94,7 @@ if __name__ == "__main__":
         zooms = zooms_from_clicks(events, W, H, total)
         print(f"{len(zooms)} zooms from {len(events)} logged clicks/typing")
     else:
-        zooms, n = motion_zooms(SRC, HERE / "narration" / (SRC.stem + ".tsv"), W, H)
+        zooms, n = motion_zooms(SRC, DATA / "narration" / (SRC.stem + ".tsv"), W, H)
         print(f"{len(zooms)} zooms over {n} lines")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(zooms, indent=1))

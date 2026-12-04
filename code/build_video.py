@@ -14,9 +14,13 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent.parent   # project root (code/ lives one level down)
 SRC = (HERE / (sys.argv[1] if len(sys.argv) > 1 else "raw/Workflow of Follow up Visit v2.mp4")).resolve()
-NARRATION = HERE / "narration" / (SRC.stem + ".tsv")
+# Recordings under live/ hold real patient data (PHI): everything they produce stays under live/ (git-ignored).
+LIVE = (HERE / "live") in SRC.parents
+DATA = HERE / "live" if LIVE else HERE
+NARRATION = DATA / "narration" / (SRC.stem + ".tsv")
 LOGO = HERE / "assets" / "Healthy Living Primary Care.png"
-SHARED = HERE / "_build"                 # music + voice cache, shared by all videos
+PUBLIC = HERE / "_build"                 # music + end card: no patient data, shared by both tracks
+SHARED = DATA / "_build"                 # voice cache (spoken narration stays with its track)
 B = SHARED / SRC.stem                    # this video's working files
 EYEBROW = "EPICCARE TRAINING FOR CLINIC STAFF"
 
@@ -38,9 +42,10 @@ def read_narration():
 
 def next_out():
     """edited/<video> - enhanced vN.mp4 with the next unused N, so earlier versions are kept."""
-    n = max([int(m.group(1)) for p in (HERE / "edited").glob(f"{SRC.stem} - enhanced v*.mp4")
+    n = max([int(m.group(1)) for p in (DATA / "edited").glob(f"{SRC.stem} - enhanced v*.mp4")
              if (m := re.search(r" v(\d+)\.mp4$", p.name))] + [0]) + 1
-    return HERE / "edited" / f"{SRC.stem} - enhanced v{n}.mp4"
+    (DATA / "edited").mkdir(parents=True, exist_ok=True)
+    return DATA / "edited" / f"{SRC.stem} - enhanced v{n}.mp4"
 VOICE, RATE = "en-US-AvaNeural", "-6%"          # fallback only (cloud, no BAA): test videos when Kokoro can't run
 KOKORO_VOICE, KOKORO_SPEED = "af_heart", 0.95    # main voice, chosen by the user 2026-12-04: runs on this PC
 KOKORO_HOME = Path.home() / ".video-cleanup" / "tts"
@@ -147,6 +152,7 @@ async def tts(lines):
         for c in kokoro(lines): yield c
         return
     except Exception as e:
+        if LIVE: raise SystemExit(f"Kokoro voice failed ({e}). Live recordings never use a cloud voice: fix Kokoro and rebuild.")
         print(f"  note: local Kokoro voice failed ({e}); falling back to the Ava cloud voice (test videos only)")
     for _, text in lines:
         p = SHARED / f"tts_{hashlib.md5((VOICE + RATE + text).encode()).hexdigest()[:12]}.mp3"
@@ -177,13 +183,13 @@ def retime_video(lines, clips, total):
 async def main():
     B.mkdir(parents=True, exist_ok=True)
     TITLE_TEXT, CHAPTERS, lines, mags = read_narration(); OUT = next_out()
-    if not (SHARED / "music.wav").exists(): subprocess.run([sys.executable, str(HERE / "code" / "music.py")], check=True)
+    if not (PUBLIC / "music.wav").exists(): subprocess.run([sys.executable, str(HERE / "code" / "music.py")], check=True)
     if not (B / "zooms.json").exists(): subprocess.run([sys.executable, str(HERE / "code" / "zoom_plan.py"), str(SRC)], check=True)
     stills(TITLE_TEXT, CHAPTERS)
     # animated intro/outro made with HyperFrames; the still cards above are the fallback if it can't run
     try:
         intro = ["-i", str(cards.title_card(B, TITLE_TEXT, EYEBROW, [n for _, n in CHAPTERS]))]
-        outro = ["-i", str(cards.end_card(SHARED))]
+        outro = ["-i", str(cards.end_card(PUBLIC))]
     except Exception as e:
         print(f"  note: HyperFrames cards failed ({e}); using the still title and end cards")
         intro, outro = ["-loop", "1", "-t", str(TITLE), "-i", "title.png"], ["-loop", "1", "-t", str(END), "-i", "end.png"]
@@ -263,7 +269,7 @@ async def main():
     run("ffmpeg", "-v", "error", "-stats", "-y", *intro, "-i", str(VIDEO),
         *outro, "-i", "narration.wav",
         "-f", "concat", "-i", "chapters.txt", "-loop", "1", "-t", f"{total:.3f}", "-i", "corners.png",
-        "-stream_loop", "-1", "-i", str(SHARED / "music.wav"), *mag_inputs,
+        "-stream_loop", "-1", "-i", str(PUBLIC / "music.wav"), *mag_inputs,
         "-/filter_complex", "video.txt", "-map", "[v]", "-map", "[a]", "-t", f"{length:.3f}",
         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "160k",
         "-movflags", "+faststart", str(OUT))

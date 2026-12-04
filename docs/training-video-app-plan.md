@@ -14,19 +14,21 @@ Clueso-style videos look professional. The goal is to get that look, plus result
 
 | | **Test track** (test patients only) | **Live track** (real patient data, PHI) |
 |---|---|---|
-| Who edits | **Claude Code**, using the `training-video` skill ("edit <name>") | An **automated pipeline**: recording in, draft out. No chat assistant sees the data. |
-| AI for narration, chapters, magnifiers | Claude (in Claude Code) | **OpenAI under a signed BAA**: Azure OpenAI under Microsoft's BAA (preferred, one contract) or the OpenAI API with a BAA and zero data retention |
+| Who edits | **Claude Code**, using the `training-video` skill ("edit <name>") | **Codex** (CLI/desktop on the editing PC, not Codex cloud) running on the **Azure OpenAI** deployment, following `AGENTS.md` ("edit <name>"). Codex is used **only** for this editing; all building stays in Claude Code. |
+| AI for narration, chapters, magnifiers | Claude (in Claude Code) | **Azure OpenAI under Microsoft's BAA** (model chosen from what the deployment offers) |
 | Voice | **Kokoro "Heart"**, local (chosen 2026-12-04) | **Kokoro "Heart"**, local: no BAA needed because nothing leaves the PC. edge-tts and other cloud voices are never allowed on this track. |
 | Speech to text, rendering, cards | Whisper, ffmpeg, HyperFrames: all local | Same, all local |
 | Where files live | `raw/`, `edited/` on the editing PC | BitLocker-encrypted PC, shared only via M365 OneDrive/SharePoint (BAA), access limited, retention rule |
 | Code repo (GitHub) | Code + narration scripts | **Code only.** No live narration scripts, transcripts, click close-ups or videos ever go to GitHub. |
 
-**Why two tracks:** test videos already work well with Claude Code and cost nothing extra. Live data needs every outside service under a BAA, and Claude Code is not part of that chain. The live pipeline reuses all of the existing code; only the AI call and the voice change.
+**Why two tracks:** test videos already work well with Claude Code and cost nothing extra. Live data needs every outside service under a BAA, and Claude Code is not part of that chain. Codex on Azure OpenAI gives the same chat-style editing for live data, with no separate app to build: it runs the same scripts, and the voice is already local (Kokoro).
 
 **Guardrails:**
 - Every recording is marked test or live, and live is the default when unsure.
 - The build refuses to send a live recording to edge-tts or to any service without a configured BAA key.
-- Claude Code (the skill) refuses to edit a recording marked live, and stops and asks if a "test" recording shows what looks like a real patient.
+- **Where the file is decides its track:** recordings under `live/` are live. Everything they produce stays in `live/` (git-ignored), and the build refuses the cloud-voice fallback for them. *(Built.)*
+- Claude Code is blocked from reading or writing `live/` (`.claude/settings.json`), refuses live recordings, and stops and asks if a "test" recording shows what looks like a real patient. *(Built.)*
+- Codex follows `AGENTS.md`: it must be on Azure OpenAI, never commits or uploads live content, keeps patient identifiers out of narration and titles, and doesn't change the tools. *(Written.)*
 - The API keys (Azure Speech, Azure OpenAI) are stored in environment variables or Azure Key Vault on the editing PC only, never in code or git.
 
 ## Goals
@@ -66,7 +68,7 @@ These would make the project a failure even if the app technically works:
 |---|---|---|---|
 | Recording + click log | TrainingRecorder (packaged, ffmpeg + pynput) | Same | Free |
 | Speech to text | Whisper in ffmpeg, local | Same | Free |
-| Narration, chapters, magnifiers | Claude Code | Azure OpenAI / OpenAI API (BAA) | Live: about 100k–200k tokens per 10-min video, typically under $1–2 |
+| Narration, chapters, magnifiers | Claude Code | Codex on Azure OpenAI (BAA) | Live: roughly 100k–300k tokens per 10-min video (chat editing uses more than a fixed prompt); check the Azure price sheet |
 | Voice | Kokoro "Heart" (local, Apache-2.0); Ava via edge-tts only as a test-track fallback | Kokoro "Heart" (local) | Free |
 | Zooms, retiming, captions, music, render | ffmpeg + `code/` scripts | Same | Free |
 | Intro / outro | HyperFrames, local (Pillow fallback) | Same | Free |
@@ -78,7 +80,7 @@ These would make the project a failure even if the app technically works:
 Record (screen + mic + click log)                       ← TrainingRecorder
    → mark TEST or LIVE
    → Transcribe (Whisper, local)
-   → AI draft: narration, chapters, magnifiers   TEST: Claude Code    LIVE: Azure OpenAI (BAA)
+   → AI edit: narration, chapters, magnifiers    TEST: Claude Code    LIVE: Codex on Azure OpenAI (BAA)
    → Plan zooms (click log first, motion as backup)
    → Voice: Kokoro "Heart", local on this PC (both tracks)
    → Retime, captions, magnifiers, HyperFrames cards, music
@@ -97,11 +99,11 @@ Record (screen + mic + click log)                       ← TrainingRecorder
 | 3 | Animated graphics | Mostly done: animated intro/outro, magnifiers. Chapter-transition animations are optional. |
 | 4 | Review screen | Not started (2–3 weeks). |
 | 5 | Polish + staff pilot | Not started (1 week). Next: one staff member tests the packaged recorder on their PC. |
-| **6** | **Live (HIPAA) track** | **Not started, about 1–2 weeks after the BAAs are in place.** Steps: (a) sign/confirm BAAs; (b) block the edge-tts fallback for live (the voice is already local Kokoro); (c) automated AI draft step using Azure OpenAI, with the skill's narration rules turned into its prompt, plus the glossary and click close-ups as input; (d) test/live marking and guardrails; (e) storage, access and retention set up in M365; (f) compliance sign-off. |
+| **6** | **Live (HIPAA) track** | **Tooling done; waiting on agreements.** Done: `live/` area, automatic live routing, cloud-voice block, Claude Code blocked from `live/`, `AGENTS.md` for Codex. Still to do: (a) confirm Microsoft's BAA covers Azure OpenAI for our subscription; (b) set up Codex (CLI/desktop) with the Azure OpenAI deployment, and confirm what Codex itself sends (telemetry, logs) with compliance; (c) dry run: Codex edits a **test** recording placed in `live/` to prove the workflow; (d) BitLocker, access and retention for `live/` and M365 sharing; (e) compliance sign-off before the first real recording. |
 
 ## Open questions
 
-1. **BAAs:** does the Microsoft agreement cover Azure AI Speech and Azure OpenAI for our subscription? Or do we sign a separate BAA with OpenAI? Who in the organization owns that?
+1. **BAA:** does the Microsoft agreement cover Azure OpenAI for our subscription? Who in the organization owns that? And does compliance approve Codex's own data flows (telemetry, logs)?
 2. **Compliance owner:** who does the HIPAA risk assessment and signs off on the live track before the first real-patient recording?
 3. Who reviews the videos (role), and do they need sign-off before a video is published?
 4. Where do finished videos live: SharePoint, OneDrive, or an LMS? Is it different for live-data videos?
