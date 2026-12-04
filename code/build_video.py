@@ -41,7 +41,9 @@ def next_out():
     n = max([int(m.group(1)) for p in (HERE / "edited").glob(f"{SRC.stem} - enhanced v*.mp4")
              if (m := re.search(r" v(\d+)\.mp4$", p.name))] + [0]) + 1
     return HERE / "edited" / f"{SRC.stem} - enhanced v{n}.mp4"
-VOICE, RATE = "en-US-AvaNeural", "-6%"
+VOICE, RATE = "en-US-AvaNeural", "-6%"          # fallback only (cloud, no BAA): test videos when Kokoro can't run
+KOKORO_VOICE, KOKORO_SPEED = "af_heart", 0.95    # main voice, chosen by the user 2026-12-04: runs on this PC
+KOKORO_HOME = Path.home() / ".video-cleanup" / "tts"
 TITLE, END, XF = 6.0, 5.0, 1.0           # title slide, end card, crossfade seconds
 OFFSET = TITLE - XF                      # where the screen recording starts in the output
 MAX_TEMPO = 1.2                          # most we speed up a line to fit its slot
@@ -127,7 +129,25 @@ def zoom_exprs(zooms, iw, ih):
     cy = f"{ih / 2}" + "".join(f"+({z['cy'] - ih / 2:.1f})*{e}" for z, e in zip(zs, env))
     return zexp, f"clip({cx}-iw/zoom/2,0,iw-iw/zoom)", f"clip({cy}-ih/zoom/2,0,ih-ih/zoom)"
 
+def kokoro(lines):
+    """Voice every line locally with Kokoro (one process for all missing lines). Returns the clip paths."""
+    tag = f"kokoro:{KOKORO_VOICE}:{KOKORO_SPEED}:"
+    clips = [SHARED / f"tts_{hashlib.md5((tag + text).encode()).hexdigest()[:12]}.wav" for _, text in lines]
+    todo = [{"text": t, "out": str(c)} for (_, t), c in zip(lines, clips) if not c.exists()]
+    if todo:
+        job = B / "kokoro_jobs.json"
+        job.write_text(json.dumps({"model_dir": str(KOKORO_HOME / "kokoro"), "voice": KOKORO_VOICE,
+                                   "speed": KOKORO_SPEED, "lines": todo}), encoding="utf-8")
+        subprocess.run([str(KOKORO_HOME / "kokoro-venv" / "Scripts" / "python.exe"), "-I",
+                        str(HERE / "code" / "kokoro_tts.py"), str(job)], check=True)
+    return clips
+
 async def tts(lines):
+    try:
+        for c in kokoro(lines): yield c
+        return
+    except Exception as e:
+        print(f"  note: local Kokoro voice failed ({e}); falling back to the Ava cloud voice (test videos only)")
     for _, text in lines:
         p = SHARED / f"tts_{hashlib.md5((VOICE + RATE + text).encode()).hexdigest()[:12]}.mp3"
         if not p.exists(): await edge_tts.Communicate(text, VOICE, rate=RATE).save(str(p))

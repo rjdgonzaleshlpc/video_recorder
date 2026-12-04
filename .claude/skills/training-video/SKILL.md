@@ -40,9 +40,13 @@ Every training video gets the same treatment so the library looks consistent. Th
   - zooms less than 3 s apart glide from spot to spot without zooming out;
   - any zoom that overlaps a magnifier is dropped;
   - picked automatically by `code/zoom_plan.py`: from the click log when the recorder made one, otherwise from on-screen motion during each narration line.
-- **Voice:**
-  - Microsoft Ava neural (`en-US-AvaNeural`), rate −6%: warm, American, calm;
-  - mixed to −16 LUFS.
+- **Voice:** **Kokoro "Heart"** (`af_heart`, speed 0.95), chosen by the user on 2026-12-04 after comparing samples. It's a warm US female voice.
+  - **Runs on this PC:** the narration text never leaves it, so it's usable for the HIPAA live track too.
+  - **License:** Apache-2.0 model.
+  - **How it runs:** `code/kokoro_tts.py` runs in its own Python 3.12 environment, `~/.video-cleanup/tts/kokoro-venv`, with the model in `~/.video-cleanup/tts/kokoro/`. Voice clips are cached in `_build/tts_*.wav`.
+  - **Fallback:** if Kokoro fails, test videos fall back to the Ava cloud voice (edge-tts) and the build prints a note. Mention that in the report. Live videos must never fall back.
+  - **Pronunciation:** if Kokoro mispronounces a word, write it in the narration the way it should sound (e.g. "Pend" rather than an abbreviation) and note it in the glossary.
+  - **Loudness:** mixed to −16 LUFS.
 - **Captions:** burned in, plus a separate `.srt` file.
   - They sit in their own strip **below** the screen panel: dark teal Segoe UI Semibold, no box, one line of up to 72 characters.
   - The panel is sized to the recording's shape and leaves room for that strip.
@@ -213,5 +217,10 @@ Then offer the usual tweaks: change a word, move a chapter, remove or add a zoom
 When the user corrects a term, add it to `references/epic-glossary.md` (correct form + what Whisper heard). When they change a style preference, update this file or `build_video.py`, so the next video gets it right the first time.
 
 ## Privacy
+
+**Two tracks (decided 2026-12-04, see `docs/training-video-app-plan.md`):**
+- **Test recordings:** Claude Code edits them with this skill.
+- **Live recordings with real patient data:** never edit them here. Only the HIPAA pipeline handles them, using Azure OpenAI and Azure Speech under BAAs.
+- **If a recording is marked live,** or the user says it has real patient data, stop. Don't open its frames, transcript or close-ups. Say that it belongs to the live track.
 
 These are recordings of **test patients** only. The narration text goes to Microsoft's voice service (edge-tts), which has no BAA. If a frame or the transcript shows what looks like a real patient's name or details, stop and ask before building.
